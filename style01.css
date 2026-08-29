@@ -1,0 +1,13 @@
+body {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 10px; font-weight: 300}
+h1 {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 14px}
+h2 {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 16pt; font-style: normal; font-weight: bold}
+h3 {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 12px; font-style: normal}
+h4 {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 10px; font-weight: 300}
+h5 {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 12px; font-weight: lighter}
+A:link{text-decoration:none; color:#808080}
+A:visited{text-decoration:none; color:#808080}
+A:active{text-decoration:none; color:#808080}
+A:hover{color:#0080ff; background-color:#cfefff; text-decoration:overline underline;}
+.comment {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 9px; font-weight: lighter}
+.honbun {  font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 10px; font-weight: 300}
+.honbun2 { font-family: "‚l‚r ‚oƒSƒVƒbƒN", "Osaka"; font-size: 12px}

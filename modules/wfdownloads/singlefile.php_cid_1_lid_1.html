@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>参考資料/検証ファイル</title>
+<link rel="stylesheet" href="../../xoops.css">
+<style>
+  body { max-width: 900px; margin: 20px auto; padding: 0 16px; font-family: sans-serif; }
+  .archive-note { background:#fffbe6; border:1px solid #e0c65a; padding:8px 12px; margin-bottom:16px; font-size:0.9em; }
+  .archive-back { margin-bottom: 12px; display:block; }
+  /* FAQ (smartfaq) listing entries */
+  .item { margin-bottom: 22px; }
+  .item .itemHead { background:#eaf1fb; border-left:4px solid #6a90c2; padding:6px 10px; font-weight:bold; }
+  .item .itemInfo { margin-left:20px; padding:4px 10px 0; color:#555; font-size:0.9em; }
+  .item .itemBody { margin-left:20px; padding:6px 10px 0; }
+</style>
+</head>
+<body>
+<a class="archive-back" href="../../index.html">&larr; 目次に戻る</a>
+<div class="archive-note">この記事は FM-Hokkaido の過去サイト(XOOPS)のアーカイブです。一部のリンクは現在機能しません。</div>
+<div id="content">
+<!-- Thank you for keeping this line in the template :-) //-->
+<div style="display: none;">WFDownloads is developed by The SmartFactory (http://www.smartfactory.ca), a division of InBox Solutions (http://www.inboxsolutions.net)</div>
+<!-- Thank you for keeping this line in the template :-) //-->
+<div class="wfdownloads_headertable">
+<span class="wfdownloads_modulename">参考資料/検証ファイル</span>
+<span class="wfdownloads_breadcrumb">
+					&gt;
+			  	<a href="viewcat.php_op__cid_1.html">サンプル</a> &gt; 対象レコードのインポート（分離モデルの場合）</span>
+</div>
+<table cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td colspan="2"> <table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td style="line-height: 12px;" valign="top">
+<h3 style="color: #2F5376;">対象レコードのインポート（分離モデルの場合）</h3>
+<div style="margin-left: 6px;">
+
+<img align="absmiddle" alt="" src="images/icon/downloads.gif"/> 今すぐダウンロード  
+
+ 						</div><br/><br/>
+<div align="justify"><b>説明： </b><br/><br/>
+            UIファイルを開くと全部で３つのポータルが見えます。<br/>7/1と7/2の予約者、参加者として検証しました。左上ポータルがその日の予約者を登録する部分です。<br/>右側はその予約者テーブルから当日分の予約該当者を参加者として登録する部分です。<br/>スクリプトを３つ考えました。<br/><br/>一つ目は「非オープン」；一体型のファイルであればこれで済むはずです。対象レコードを別テーブル（予約者）で選択してから、別テーブル（参加者）にインポートして表示。<br/>ところが、分離型だと、データが入っているファイルは参照されているけれども開かれていないので、ヘルプ記載の通り全レコードがインポートされてしまいます。<br/><br/>２つめは、「オープンtype1」。非オープン型の修正で、関連レコードに移動する前にデータファイルを非表示で開いておきます。そして抽出してインポートした後に非表示ファイルを閉じておきます。これだと抽出されたレコードだけでインポートされます。非表示といえどもひらいているからでしょう。<br/><br/>３つめは、スクリプトを途中で開いたデータファイル側に渡してデータファイル側で処理した後に戻ってきます。昔ながらの方法ですよね。<br/><br/>多分これで昨日の話は解決かもしれませんが、一応皆さまのご意見を頂戴できればと。</div>
+<br/>
+</td>
+<td style="line-height: 12px;" width="35%"> <div class="outer" style="margin-left: 10px; margin-right: 10px; padding: 4px; background-color:#e6e6e6; border-color:#999999;"> <small>
+<div><b>投稿者:</b> <a href="../../userinfo.php_uid_1.html">arg</a></div>
+<div><b>作者:</b> arg</div>
+<div><b>掲載日:</b> Sun, 22-Jul-2007</div>
+<br/>
+<div><b>バージョン:</b> 1</div>
+<div><b>ダウンロード: :</b> 928</div>
+<div><b>ファイルサイズ:</b> 18.13 KB</div>
+</small></div>
+</td></tr></table></td></tr></table></div>
+</body>
+</html>

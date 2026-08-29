@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>フォーラム</title>
+<link rel="stylesheet" href="../../xoops.css">
+<style>
+  body { max-width: 900px; margin: 20px auto; padding: 0 16px; font-family: sans-serif; }
+  .archive-note { background:#fffbe6; border:1px solid #e0c65a; padding:8px 12px; margin-bottom:16px; font-size:0.9em; }
+  .archive-back { margin-bottom: 12px; display:block; }
+  /* FAQ (smartfaq) listing entries */
+  .item { margin-bottom: 22px; }
+  .item .itemHead { background:#eaf1fb; border-left:4px solid #6a90c2; padding:6px 10px; font-weight:bold; }
+  .item .itemInfo { margin-left:20px; padding:4px 10px 0; color:#555; font-size:0.9em; }
+  .item .itemBody { margin-left:20px; padding:6px 10px 0; }
+</style>
+</head>
+<body>
+<a class="archive-back" href="../../index.html">&larr; 目次に戻る</a>
+<div class="archive-note">この記事は FM-Hokkaido の過去サイト(XOOPS)のアーカイブです。一部のリンクは現在機能しません。</div>
+<div id="content">
+<!-- start module contents -->
+<table align="center" border="0" cellpadding="5" width="100%">
+<tr>
+<td align="left"> <a href="index.php.html">メイン</a><br/>   <a href="viewforum.php_forum_4.html">fm9とWeb連携を語る</a>
+<br/>     <b>ようやくFM9とMySQLでの文字化け解消しました</b></td><td align="right">投稿するにはまず登録を</td>
+</tr>
+</table>
+<br/>
+<!-- start topic thread -->
+<table cellpadding="4" width="100%">
+<tr>
+<td align="left"><a id="threadtop"></a>スレッド表示 | 新しいものから</td>
+<td align="right">前のトピック | 次のトピック | <a href="#threadbottom">下へ</a></td>
+</tr>
+</table>
+<table cellspacing="1" class="outer">
+<tr align="left">
+<th width="20%">投稿者</th>
+<th>スレッド</th>
+</tr>
+<!-- start comment post -->
+<tr>
+<td class="head"><a id="forumpost22"></a> <a href="../../userinfo.php_uid_1.html">arg</a></td>
+<td class="head"><div class="comDate"><span class="comDateCaption">投稿日時: </span> 2007-8-29 11:55</div></td>
+</tr>
+<tr>
+<td class="odd"><div class="comUserRank"><div class="comUserRankText">管理人</div></div><div class="comUserStat"><span class="comUserStatCaption">登録日:</span> 2006-2-2</div><div class="comUserStat"><span class="comUserStatCaption">居住地:</span> </div><div class="comUserStat"><span class="comUserStatCaption">投稿:</span> 248</div></td>
+<td class="odd">
+<div class="comTitle">ようやくFM9とMySQLでの文字化け解消しました</div><div class="comText">あるがです。<br/>FM9になって、ODBC接続による外部データソースをリレーションシップグラフに表示できるということで嬉々としていろいろ試しましたが、ようやく文字化けから解放されました。<br/><br/>そもそもは、今ロリポで展開しているこのサイトをFMも動くサイトに移動してFMでデータをメンテということをしたくて始めたのですが、そこまで届くのはまだ先のようです。<br/>まずは、文字化けの解消までの道のりをご報告します。<br/><br/>１、ODBCドライバーをダウンロード<br/>MySQLのサイトにもMac用のドライバーは<a href="http://www.mysql.com/products/connector/" target="_blank">公開</a>されていますが、これを使ったら私の環境ではODBCAdminが頻繁に落ちてしまい、断念。（一般的ではないのであくまで私の環境です。）その後、以前購入していた<a href="http://www.actualtechnologies.com/" target="_blank">hActuralTechnology社</a>のドライバーをアップデートしてこちらを使用しています。デベコンにもブースを出していたので、一応日本語は大丈夫ってました。<br/><br/>いくつか設定できるところがありますが、とりあえず言語環境のここをこんな感じの設定をしています。日本語を通す為の処理...のつもり。<br/><br/>2.Mysqlをインストールする<br/>10.4には標準で入っていないので、<a href="http://www.mysql.com/" target="_blank">MySQL社のサイ/</a>から夫々の環境に適したMySQLを落とします。メアドの登録が必要です。<br/>当初は、FMーHのサイトのXoopsがPHP4+MySQL4で構築されているのでMySQL4でと思っていたのですが、今後の事も考えればMySQL5かなというのと、たしか、Actualのドライバーの説明に　Mysql５って書いてあったような気がしたので（今は見つかりませんが）、５の安定板を導入。.DMGがあるのでそのままダブルクリックでインストール完了。<br/><br/>(実は、ここに至迄には二転三転....いや七転び八起き（...いやまだ起きていない）状態でした。現在のサイト内容をバックアップ&gt;&gt;FMが動くサイトで動くMySQL4にリカバー...というのをエクスポート／インポートの文字コードをいろいろ変えて試しましたがうまく行かず.....現在に至っております<br/>)<br/><br/>3.MySQLの文字コードをセット（ここがポイントでした）<br/>普通にインストールするとMySQLは”LATIN”の文字コードを返してしまうので、まともに日本語を返して下れません。XOOPSなんかでやってしまうとそれっぽく表示してしまうのでタチが悪いのですが。<br/>そこで、/etc/my.cnf の設定ファイルを修正します。ターミルを使うか、または、ファインダーで移動してからテキストエディターで修正。（最近今迄愛用していたmiからCotEditorに移動。これも文字コードのハンドリングの関係）<br/><br/>追記する内容は<br/>[client]<br/>[mysqldump]<br/>[mysql]<br/>のそれぞれの項目に<br/>default-character-set = utf8<br/>と<br/>[mysqld]<br/>の部分に<br/>default-character-set = utf8<br/>skip-character-set-client-handshake<br/><br/>に書込みました。<a href="http://melanges.duck.nu/2006/04/20_121309.php" target="_blank">詳しくは</a>。<br/><br/>あとは、MySQLになにかDBを作ってあげればいいのですが、ターミナルでmysqlコマンドを打ってもいいですし、phpMyadminなどを使ってもいいかもしれませんが、ほかのことにも使うのであれば、<a href="http://jp.webmin.com/modules/newbb/" target="_blank">webmin</a>を使うのもおすすめす。<br/>FMユーザーがバリバリのコマンドラインユーザーばかりではないでしょうから。<br/><br/>これでFMでリレーションシップグラフにTOを配置してその内容をESSの追加で先ほど指定したMySQLのDBを指定してあげると日本語が通ります。<br/><br/>とりあえず僕の方法はここまで。このあとは、Mysql4やXOOPSとの連携について試したいと思います。<br/>もっと簡単な、または違う方法をご存知の方教えてください。<br/></div>
+</td>
+</tr>
+<tr>
+<td class="even"></td>
+<td class="even"> </td>
+</tr>
+<!-- end comment post --> <tr align="left" class="foot">
+<td align="center" colspan="2"> </td>
+</tr>
+</table>
+<table cellpadding="4" width="100%">
+<tr>
+<td align="left"><a id="threadbottom"></a>スレッド表示 | 新しいものから</td>
+<td align="right">前のトピック | 次のトピック | <a href="#threadtop">トップ</a></td>
+</tr>
+</table>
+<!-- end topic thread -->
+<br/>
+<table cellspacing="0" class="outer" width="100%">
+<tr class="foot">
+<td align="left"> 投稿するにはまず登録を</td>
+<td align="right"> </td>
+</tr>
+<tr class="foot" valign="bottom">
+<td colspan="2"> </td>
+</tr>
+</table>
+<!-- end module contents -->
+</div>
+</body>
+</html>

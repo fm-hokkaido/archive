@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>-FUN.Rep #11</title>
+<link rel="stylesheet" href="../../xoops.css">
+<style>
+  body { max-width: 900px; margin: 20px auto; padding: 0 16px; font-family: sans-serif; }
+  .archive-note { background:#fffbe6; border:1px solid #e0c65a; padding:8px 12px; margin-bottom:16px; font-size:0.9em; }
+  .archive-back { margin-bottom: 12px; display:block; }
+  /* FAQ (smartfaq) listing entries */
+  .item { margin-bottom: 22px; }
+  .item .itemHead { background:#eaf1fb; border-left:4px solid #6a90c2; padding:6px 10px; font-weight:bold; }
+  .item .itemInfo { margin-left:20px; padding:4px 10px 0; color:#555; font-size:0.9em; }
+  .item .itemBody { margin-left:20px; padding:6px 10px 0; }
+</style>
+</head>
+<body>
+<a class="archive-back" href="../../reports.html">&larr; レポート一覧に戻る</a>
+<div class="archive-note">この記事は FM-Hokkaido の過去サイト(XOOPS)のアーカイブです。一部のリンクは現在機能しません。</div>
+<div id="content">
+<img align="left" alt="" src="../../uploads/photos2/156.gif"/><br/><br/>2007年9月29日 18時30分から札幌のアップルストアで11回目の "FM-Hokkaido Users' Night (FUN)"を開催いたしました。前回のFUNが7/21ですからほぼ２ケ月ぶりいうことですが、その間でもAnnexで銀座とつなげたりして、FMUser としての集いは何回かありましたのでそれほどん時間がすぎていたとは正直感じられません。（まぁ、個人的にもDevConに行ったり、銀座でのFFNに出たりしていましたのでよけいにそう思えるのかもしれませんが）<br/><br/><a href="../../uploads/photos2/159.jpg" rel="lightbox[070929]" title="070929"><img align="right" alt="" src="../../uploads/photos2/thm/159.jpg"/></a>この春からのシリーズ”ユーザー事例紹介”も今回が５回目。本人は恐縮して「使用歴だけは長い」とおっしゃっている「おきがるドットコム」の熊さんにご登場いただきました。<br/><br/>熊谷さんの会社は、開発というよりも運用メンテナンスを主とされている業務が中心ということで、クライアントさん向けにソリューションを提供するというよりは、ご自身の業務効率化の為にFileMakerProをご使用になられているそうです。<br/><br/>本来であればお持ち込みいただいたiBookでのデモとなる予定でしたが、コネクターの不調なのかディスプレイ側なのかうまく画面に色が出ず、急遽MacBookにデータを移してのプレゼンとなりました。<br/><br/><br/><img align="left" alt="" src="../../uploads/photos2/158.jpg"/><br/>まずはじめにご紹介いただいた内容としましては、<br/><b>「ポータル行の任意の場所に行を差込む」</b><br/>というものです。<br/><br/>請求書などで後から追加したものをそのポータルの任意の場所に入れたいということはよくある話です。それをどのように実現したかということをソースのご紹介とともにお話いただきました。<br/>考え方の基本は、予め並ぶ順番を整数で渡しておいて、クリックした行の並び順を数字として受けた後に0.5だけ引いて新しいレコードにその数字を並び順として渡してあげるというものです。<br/><br/>詳しくは検証ファイルにおいてありますのでダウンロードしてご確認ください。<br/><br/>クリックした行の上に差し込むということで0.5を引いている訳です。本人曰く、「やっていることは極めて単純なこと」とのことですが、その発想がすばらしいという感想を出席された方々が口々におっしゃっていました。<br/><br/><br/>また、更に見積書と発注書と請求書の一覧をクリックするたびに同じポータルオブジェクト上に表示するということもご紹介いただきました。<br/><img align="right" alt="" src="../../uploads/photos2/157.jpg"/><br/>こちらは、リレーションの参照先になるフィールド値を計算値の自動入力を利用して様々な内容を改行で区切った値として格納しています。改行で区切られた値の一つ一つでリレーションをくめるといった特性を利用した表示方法です。<br/><br/>こちらもあっぷされたファイルでご確認いただけますので、ご興味のある方はぜひご確認ください。<br/><br/>フィールド自身はテキストフィールドなんですが、生成されるときに計算を使用して内容を作り、かつ改行で区切るといった非常にFileMkaerらしい方法をご紹介いただきました。<br/><br/>その後は、会場にいた方々からちょこちょことしたTipsをご紹介いただき改めてFileMakerの奥の深さを実感した次第です。<br/><br/>あれだけ暑かった北海道も、完全に秋モードに突入しています。２、３日前には北海道の最高峰旭岳にも初冠雪との報道がありました。だんだん、集まるのがきついシーズンが近づいてきていますがまだ若干の期間がありますので今のうちにしっかり集まって情報交換をしましょう。<br/>そんな秋の始まり（深まり？）を感じさせる土曜日の夕刻という時間にストアにお集りいただいた皆さん、場所をご提供いただいているAppleStore札幌の皆さん、ありがとうございました。仕事場から直行していただき技をご披露いただきました熊谷さん、ありがとうございました。<br/><br/>終了後はまたまた近くのスターバックスでこれが今シーズン最後かもとオープンカフェで2時間、WindowsからMacから様々な話題で盛り上がりました。ただ、さすがに最後10時を迎える頃は寒かったですね〜。西野さん、薄着で大丈夫でしたでしょうか？次回こそは、居酒屋でと思いつつ私は旭川そして美瑛への帰路につきました。<br/><br/>なお、次回は10/13にAnnexとして銀座のFFNとつなげる予定です。今回銀座ではあの松尾さんがサーバー系のトピックをご披露になるはずですので、その日は「今日はトコトンサーバーにこだわる！」てな内容で時間を延長して札幌で実施の予定です。詳細は決定次第お知らせします。<br/><br/>また、通常のFUNは10/20（土）に、行う予定です。<br/><br/>ファイルメーカーが好きな方も、こらから好きになる方(?)も、気になっている方もぜひお集りください。<br/><br/>さて会場のAppleStoreでは本来ですと、話題のiPodTouchに触れるのではないか、今日は絶対買って（厚岸に！）帰るぞという猛者もいらっしゃっていましたが、残念ながら現物はありませんでした。ストアさんのお話では「週明けには...」ということですので、もう少し時間が必要なようです。十分な量が入るといいですね。<br/><br/>そんな話題のiPodですが、ちょっとしたニュースがその場で確認できました。なんと見事....続きはニュースでご紹介します。
+
+
+
+<div style="padding: 5px; text-align: right; margin-right:3px;">
+<hr align="left" width="100%"/>
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td align="left" valign="top" width="33%">
+<a accesskey="P" href="index.php_id_34.html">前のページ</a>
+<br/>
+            -FUN.Rep #10
+                  </td>
+<td align="center" valign="top" width="34%">
+<a accesskey="H" href="index.php_id_62.html">コンテンツのトップ</a>
+</td>
+<td align="right" valign="top" width="33%">
+<a accesskey="N" href="index.php_id_39.html">次のページ</a>
+<br/>
+            -FUN.Rep #12
+                  </td>
+</tr>
+</table>
+</div>
+<br/><br/>
+
+
+</div>
+</body>
+</html>

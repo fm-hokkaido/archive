@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>-M.Report #14</title>
+<link rel="stylesheet" href="../../xoops.css">
+<style>
+  body { max-width: 900px; margin: 20px auto; padding: 0 16px; font-family: sans-serif; }
+  .archive-note { background:#fffbe6; border:1px solid #e0c65a; padding:8px 12px; margin-bottom:16px; font-size:0.9em; }
+  .archive-back { margin-bottom: 12px; display:block; }
+  /* FAQ (smartfaq) listing entries */
+  .item { margin-bottom: 22px; }
+  .item .itemHead { background:#eaf1fb; border-left:4px solid #6a90c2; padding:6px 10px; font-weight:bold; }
+  .item .itemInfo { margin-left:20px; padding:4px 10px 0; color:#555; font-size:0.9em; }
+  .item .itemBody { margin-left:20px; padding:6px 10px 0; }
+</style>
+</head>
+<body>
+<a class="archive-back" href="../../reports.html">&larr; レポート一覧に戻る</a>
+<div class="archive-note">この記事は FM-Hokkaido の過去サイト(XOOPS)のアーカイブです。一部のリンクは現在機能しません。</div>
+<div id="content">
+<img align="left" alt="" src="../../uploads/photos2/269.gif"/>随分と久しぶりの旭川開催となりました。場所は、第一回のFM-Hokkaidoを開催した、旭川産業高度化センターの交流サロンです。そもそも、FM-Hokkaidoはここ、旭川エリアで産声を上げた訳ですがここ２ー３年はどうしても札幌開催がメインとなってしまい、すっかり旭川での開催ができなくなってしまい大変申し訳なく思っておりました。今回は、たまたま札幌での会合で一緒になった第一回目のFM_Hokkaido開催に一緒に協力していただいた市内の某病院に勤めるKさんに「たまには旭川でも」ということで、盛り上がり、再びの旭川での開催と成った次第です。<br/><br/>参加された方々自身にお聞きすると、「さすがに札幌までは距離的に...」という方や、「まだ始めたばかりなので...」という方など、最寄りの場所で開催されれば参加してみたい、と言う方も参加して頂くことができました。そうは言っても、北は稚内から、南は南富良野〜ですからそれだけでも南北の距離間は軽く、300km位はあると思います。北海道ならではの距離間ではありますが、旭川での開催も可能であれば継続したいところではあります。<br/><br/><img align="right" alt="" src="../../uploads/photos2/270.jpg"/>さてそうした遠路はるばるの方々、全くこの手のコミュニティへの参加は初めての方もお迎えしたFM-Hokkaiodo旭川でのお題は<br/>安全なリモートアクセスという内容で事務局からの報告でした。<br/><br/>最近はいろいろな形でFileMakerを利用されている方も多いとは思いますが、どうしてもリモートでのアクセスをしたい局面は少なからずあると思います。セキュリテイ確保の観点から、リモートからのアクセスは一切不可という組織も多い現状ではありますが、FileMakerのネットワークアクセスを再度考えるということで御報告をいたしました。<br/><br/>まず、基本的な資料としては、<br/><a href="http://www.filemaker.co.jp/downloads/documentation/FM8_Security_J.pdf" target="_blank">http://www.filemaker.co.jp/downloads/documentation/FM8_Security_J.pdf</a><br/>あたりが参考になるかと思います。<br/><br/>その上で、どのようなネットワークアクセスがあるかとして<br/>1.FileMakerProでHostしているファイルへのFMProAccess<br/>2.FileMakerServerでHostしているファイルへのFMProAccess<br/>3.VPNを構築した上でのアクセス<br/>4.SSHを利用したポート転送でのアクセス<br/><br/>個人的には、種別はどうあれVPNを事前に構築しておくのが、当面の最も適した回答だとは思いますが、様々な環境からのアクセスを実現するのではあれば、SSHではないかと思っております。それには、当人がネットワーク管理者なのかそれに相当する立場にいるのかにも替わってくるとは思います。<br/><br/>いずれにしても、今接続している手法はどういった手段でネットワークを構築していてどうセキュリテイを確立しているのかを理解しておく必要はあるかもしれません。<br/><br/><br/>続いての発表は、前回の札幌での発表をいただいた地元旭川の横田先生から、更に改修が進んだファイルの御紹介。<br/><br/>更に南富良野からのTさんは、ISDNの環境であるにも拘わらず果敢にFM+WEB(PHP)の図書閲覧・検索システムを自所で開発、公開している模様を実演で公開していただきました。私の自宅美瑛もISDNなんですが、めでたくこの春に光ネットワークに参入するということで春からの本格展開を目指しているそうです。<br/><br/>稚内からは久しぶりの御参加、現職教員のSさん。学校現場における情報共有、IT活用状態の御報告とそこにどのようにFMを結びつけ、且つ浸透させてきたかを御苦労話も含めてお話いただきました。特に本日のネタであった外部からのアクセスは基本厳禁なのでなかなか利用できる環境にはならないかもしれないとのこですが、共有の基本については参考になったとの嬉しいお言葉をいただきました。<br/><br/>そんな感じで数年振りに開催にまでこぎ着けたFM-Hokkaidoの旭川ですが、事務局としては、こうしてお集まりいただけることを考えれば札幌だけでなく、最寄りの場所での開催も今後とも模索していきたいとおもっております。そんな環境をお作りいただいた市内病院勤務のKさんには心より感謝いたします。<br/><br/>では、次回またあたたく成った頃にお会いしましょう。
+
+
+
+<div style="padding: 5px; text-align: right; margin-right:3px;">
+<hr align="left" width="100%"/>
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td align="left" valign="top" width="33%">
+<a accesskey="P" href="index.php_id_56.html">前のページ</a>
+<br/>
+            -M.Report #13
+                  </td>
+<td align="center" valign="top" width="34%">
+<a accesskey="H" href="index.php_id_62.html">コンテンツのトップ</a>
+</td>
+<td align="right" valign="top" width="33%">
+<a accesskey="N" href="index.php_id_58.html">次のページ</a>
+<br/>
+            -M.Report #15
+                  </td>
+</tr>
+</table>
+</div>
+<br/><br/>
+
+
+</div>
+</body>
+</html>

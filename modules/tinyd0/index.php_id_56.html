@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>-M.Report #13</title>
+<link rel="stylesheet" href="../../xoops.css">
+<style>
+  body { max-width: 900px; margin: 20px auto; padding: 0 16px; font-family: sans-serif; }
+  .archive-note { background:#fffbe6; border:1px solid #e0c65a; padding:8px 12px; margin-bottom:16px; font-size:0.9em; }
+  .archive-back { margin-bottom: 12px; display:block; }
+  /* FAQ (smartfaq) listing entries */
+  .item { margin-bottom: 22px; }
+  .item .itemHead { background:#eaf1fb; border-left:4px solid #6a90c2; padding:6px 10px; font-weight:bold; }
+  .item .itemInfo { margin-left:20px; padding:4px 10px 0; color:#555; font-size:0.9em; }
+  .item .itemBody { margin-left:20px; padding:6px 10px 0; }
+</style>
+</head>
+<body>
+<a class="archive-back" href="../../reports.html">&larr; レポート一覧に戻る</a>
+<div class="archive-note">この記事は FM-Hokkaido の過去サイト(XOOPS)のアーカイブです。一部のリンクは現在機能しません。</div>
+<div id="content">
+<img align="left" alt="" src="../../uploads/photos2/267.gif"/>今回は緊急召集ということであったにも関わらず、新規参加の方々にも加わっていただいたりしてまた新たな顔ぶれでの開催となりました。年末も近いということもあって、第二部の懇親会からという方もいらっしゃいましたが前回５月以来の、そして久々のちえりあでの開催となりました。このちえりあと言う場所は、札幌のど真ん中という位置づけではないのですが、東西線西側の終点駅直結という場所柄、アクセスには非常に便利な場所と言えます。<br/><br/><img align="right" alt="" src="../../uploads/photos2/268.jpg"/>そんなちえりあで開催されたFM-Hokkaidoの今回の話題の目玉は「大量データの削除」という命題の元での実証実験です。このネタ自身は数週間前にFileMaker系メーリングリストで話題になっていたものを何人かで検証を確認しながら実行してみることといたしました。<br/><br/>用意したデータは郵便番号データ。<br/>１００万件のデータを別途作成も考えたのですが、どのようなデータにするかということでも結果は変わるでしょうし、ほかの方々がまた違った環境で実験をするのにも用意したデータを再利用できるほうがいいかと思いましたのでこのような形をとりました。<br/>日本郵便のサイトからダウンロードしてきた郵便番号データken_all.csvをそのまま使用しました。<br/>そのまま使用しましたので、フィールドはf1-f15までのテキストフィールドが作成され、レコード数としては122943件。このファイルを複数回インポートを繰り返して1106487件までレコード数を増やしたところで実験開始といたしました。<br/>実験環境のハード構成としてはMacBookAirの2.13Ghz/メモリ2Gbのタイプを１台です。世代としては２世代目のものの最終形です。<br/>ネットワークも考えましたが、ネットワークケーブル、相手方のマシンスペックも関係してしまうので一台構成としました。<br/>用意したソフト構成は<br/>MacOS10.6.5/FileMakerProAdv v11/FileMakerProServerAdv11<br/>実験した処理は以下の通りです。<br/>1.当該ファイルの別名保存（レコードなし）<br/>2.当該ファイルの全レコード削除<br/>3.当該ファイルでスクリプトで一件づつループをまわしながらのレコード削除<br/>4.当該ファイルをfmserverでホストしてクライアント側からsqlでの全レコード削除<br/>5.全レコードを当該マシンで動作中のmysqlにそのままインポートした状態でessでローカルfmpのデータソースとして表示させてfmp側から全レコード削除<br/>6.上記のmysqlデータベースに対して全レコードをsqlで削除（fmpは関与せず）<br/>というものです。<br/><br/>結果は、スクリプト開始時のget(時刻)の記録もしくは、手動のストップウォッチで確認しました。<br/>１：1秒？<br/>まぁ、これはある意味ずるいというか、あまり対象にしても仕方がないのかもしれません。<br/>２：70秒<br/>さすがにテキストのみの索引なし、リレーションなしはそこそこのスピードが出るなぁと言う感じ<br/>３：23分9秒<br/>スクリプトがわるかったんでしょうねぇ。ちなみに、こんなスクリプトです。<br/>４：これが途中でとまってしまいましたので判定不可能<br/>５：（現在再測定中）<br/>６：（現在再測定中）<br/><br/>こんな結果が出ました。それぞれの実証実験環境によっても異なる結果、特にマシンスペックに依存する部分では大きな違いが出る可能性が高いと思いますし、この数字そのものにはあまり意味はないのかもしれません。その一方で、傾向としてこのような方向性があるというのは理解しておいてもいいのかもしれません。次回はもう少し別の角度からの実験もしたいと考えております。<br/><br/>また、持ち寄りFileMakerTalkでは、旭川の横田先生による医療情報を効率良く管理するオリジナルのソリューションを御披露いただきました。基本的には検索モードに入っての検索という流れではなく、ブラウズからの検索実行、或いは、スクリプトトリガーをフンダンに利用したより利用者に優しいデータの絞込み方法の実践。また、特定のチェックボックス或いはラジオボタンを選択することにより、生成されるレポートを該当するフィールドの値を計算式に反映させて整形していくものでした。こちらは、近々ソースコードも含めて公開される予定とのことですので、楽しみです。<br/><br/>今回は近々の告知且つ年末のお忙しい時期ではありましたが、新しい方の参加を含めて開催できて良かったと思います。今後ともユーザー相互での情報交換の場としてのFM-Hokkaidoを継続開催していきたいと思いますのでよろしくお願いいたします。<br/><br/>本日は御参加いただきありがとうございました。<br/>
+<div style="padding: 5px; text-align: right; margin-right:3px;">
+<hr align="left" width="100%"/>
+<table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr>
+<td align="left" valign="top" width="33%">
+<a accesskey="P" href="index.php_id_55.html">前のページ</a>
+<br/>
+            -M.Report #12
+                  </td>
+<td align="center" valign="top" width="34%">
+<a accesskey="H" href="index.php_id_62.html">コンテンツのトップ</a>
+</td>
+<td align="right" valign="top" width="33%">
+<a accesskey="N" href="index.php_id_57.html">次のページ</a>
+<br/>
+            -M.Report #14
+                  </td>
+</tr>
+</table>
+</div>
+<br/><br/>
+
+
+</div>
+</body>
+</html>
