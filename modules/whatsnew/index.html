@@ -2,10 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>新着情報</title>
 <link rel="stylesheet" href="../../xoops.css">
 <style>
   body { max-width: 900px; margin: 20px auto; padding: 0 16px; font-family: sans-serif; }
+  img { max-width: 100%; height: auto; }
+  table { max-width: 100%; }
   .archive-note { background:#fffbe6; border:1px solid #e0c65a; padding:8px 12px; margin-bottom:16px; font-size:0.9em; }
   .archive-back { margin-bottom: 12px; display:block; }
   /* FAQ (smartfaq) listing entries */
@@ -13,13 +16,17 @@
   .item .itemHead { background:#eaf1fb; border-left:4px solid #6a90c2; padding:6px 10px; font-weight:bold; }
   .item .itemInfo { margin-left:20px; padding:4px 10px 0; color:#555; font-size:0.9em; }
   .item .itemBody { margin-left:20px; padding:6px 10px 0; }
+  @media (max-width: 600px) {
+    body { margin: 12px auto; padding: 0 12px; font-size: 15px; }
+    table.outer { display:block; overflow-x:auto; white-space:nowrap; }
+  }
 </style>
 </head>
 <body>
 <a class="archive-back" href="../../index.html">&larr; 目次に戻る</a>
 <div class="archive-note">この記事は FM-Hokkaido の過去サイト(XOOPS)のアーカイブです。一部のリンクは現在機能しません。</div>
 <div id="content">
-<link href="http://www.fm-hokkaido.net/modules/whatsnew/include/whatsnew.css" media="screen" rel="stylesheet" type="text/css"/>
+<link href="include/whatsnew.css" media="screen" rel="stylesheet" type="text/css"/>
 <script src="http://www.fm-hokkaido.net/modules/whatsnew/include/whatsnew.js" type="text/javascript"></script>
 <h3 align="center">新着情報</h3>
 <a href="rdf.php.html" target="_blank">
@@ -188,8 +195,8 @@
 すみません。</span>
 <br/>
 <a href="../amaxoop2/article.php_lid_13.html">
-<img alt="image" border="0" height="120" src="http://ecx.images-amazon.com/images/I/51qg5jCfzVL._SL160_.jpg" width="93">
-</img></a><br/>
+<img alt="image" border="0" height="120" src="http://ecx.images-amazon.com/images/I/51qg5jCfzVL._SL160_.jpg" width="93"/>
+</a><br/>
 <br/>
 </li>
 <li>
@@ -197,8 +204,8 @@
                     (2008-11-9 12:30:26)
                   <br/>
 <a href="../amaxoop2/article.php_lid_12.html">
-<img alt="image" border="0" height="120" src="http://ecx.images-amazon.com/images/I/31VOcKIjleL._SL160_.jpg" width="85">
-</img></a><br/>
+<img alt="image" border="0" height="120" src="http://ecx.images-amazon.com/images/I/31VOcKIjleL._SL160_.jpg" width="85"/>
+</a><br/>
 <br/>
 </li>
 <li>
@@ -206,8 +213,8 @@
                     (2008-2-26 0:15:09)
                   <br/>
 <a href="../amaxoop2/article.php_lid_11.html">
-<img alt="image" border="0" height="120" src="http://ecx.images-amazon.com/images/I/41juHxEMhHL._SL160_.jpg" width="95">
-</img></a><br/>
+<img alt="image" border="0" height="120" src="http://ecx.images-amazon.com/images/I/41juHxEMhHL._SL160_.jpg" width="95"/>
+</a><br/>
 <br/>
 </li>
 </ul>
